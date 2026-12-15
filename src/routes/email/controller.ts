@@ -49,8 +49,8 @@ function getLogoAttachment() {
 function renderBrandHeader(subtitle?: string) {
     return `
         <div class="header">
-            <img class="logo-img" src="cid:${logoCid}" alt="STEM for Society" style="width:84px;height:auto;display:block;margin:0 auto 12px;" />
-            <div class="brand-title" style="font-size:20px;font-weight:700;color:${BRAND_DARK};letter-spacing:0.8px;">STEM FOR SOCIETY</div>
+            <img class="logo-img" src="cid:${logoCid}" alt="Ascendera" style="width:84px;height:auto;display:block;margin:0 auto 12px;" />
+            <div class="brand-title" style="font-size:20px;font-weight:700;color:${BRAND_DARK};letter-spacing:0.8px;">ASCENDERA</div>
             ${subtitle ? `<div class="tagline" style="color:#5f6b7a;font-size:13px;margin-top:4px;">${escapeHtml(subtitle)}</div>` : ""}
         </div>
     `;
@@ -71,8 +71,8 @@ function renderEmailShell({ title, subtitle, preheader, contentHtml, footerHtml 
         const footer = footerHtml || `
                 <div class="footer">
                         <div>Need help? Contact us at info@stemforsociety.org</div>
-                        <div>STEM for Society · www.stemforsociety.org</div>
-                        <div>© ${new Date().getFullYear()} STEM for Society. All rights reserved.</div>
+                        <div>Ascendera · www.stemforsociety.org</div>
+                        <div>© ${new Date().getFullYear()} Ascendera. All rights reserved.</div>
                 </div>
         `;
 
@@ -225,8 +225,8 @@ function renderEmailShell({ title, subtitle, preheader, contentHtml, footerHtml 
                 <div class="wrapper">
                     <div class="card">
                         <div class="header">
-                            <img class="logo-img" src="cid:${logoCid}" alt="STEM for Society" />
-                            <div class="brand-title">STEM FOR SOCIETY</div>
+                            <img class="logo-img" src="cid:${logoCid}" alt="Ascendera" />
+                            <div class="brand-title">ASCENDERA</div>
                             ${subtitle ? `<div class="subtitle">${safeSubtitle}</div>` : ""}
                         </div>
                         <div class="title">${safeTitle}</div>
@@ -274,11 +274,11 @@ function generateTrainingCancellationEmail(details: TrainingCancellationNoticeIn
 
     return {
         from: {
-            name: "STEM for Society",
+            name: "Ascendera",
             address: FROM_ADDRESS,
         },
         to: userEmail,
-        subject: `Course update: ${courseName} | STEM for Society`,
+        subject: `Course update: ${courseName} | Ascendera`,
         html: renderEmailShell({
             title: "Course update",
             subtitle: "Course discontinued",
@@ -338,13 +338,13 @@ export const sendOTP: RequestHandler = async (req: Request, res: Response) => {
         
         const mailOptions = {
             from: {
-                name: 'STEM for Society',
+                name: 'Ascendera',
                 address: FROM_ADDRESS
             },
             to: email,
-            subject: 'Verify Your Email - Institution Registration | STEM for Society',
+            subject: 'Verify Your Email - Institution Registration | Ascendera',
             html: generateInstitutionRegistrationOTPTemplate(otp, email, phone, institutionName),
-            text: `Your OTP for STEM for Society institution registration is: ${otp}. This OTP will expire in 10 minutes.`,
+            text: `Your OTP for Ascendera institution registration is: ${otp}. This OTP will expire in 10 minutes.`,
             attachments: [getLogoAttachment()]
         };
 
@@ -448,13 +448,13 @@ export const sendOTPReset: RequestHandler = async (req: Request, res: Response) 
         
         const mailOptions = {
             from: {
-                name: 'STEM for Society',
+                name: 'Ascendera',
                 address: FROM_ADDRESS
             },
             to: email,
-            subject: 'Password Reset Verification - STEM for Society',
+            subject: 'Password Reset Verification - Ascendera',
             html: generatePasswordResetOTPTemplate(otp, email),
-            text: `Your OTP for STEM for Society Account Password Reset is: ${otp}. This OTP will expire in 10 minutes.`,
+            text: `Your OTP for Ascendera Account Password Reset is: ${otp}. This OTP will expire in 10 minutes.`,
             attachments: [getLogoAttachment()]
         };
 
@@ -543,7 +543,7 @@ function generateInstitutionRegistrationOTPTemplate(otp: number, email?: string,
                 : "";
 
         const contentHtml = `
-                <p class="lead">Thank you for choosing STEM for Society. Use the verification code below to confirm your email and continue your institution registration.</p>
+                <p class="lead">Thank you for choosing Ascendera. Use the verification code below to confirm your email and continue your institution registration.</p>
                 <div class="otp-box">
                     <div class="otp-label">Verification code</div>
                     <div class="otp-code">${otp}</div>
@@ -568,8 +568,8 @@ function generateInstitutionRegistrationOTPTemplate(otp: number, email?: string,
         const footerHtml = `
                 <div class="footer">
                     <div>Need help with registration? info@stemforsociety.org</div>
-                    <div>STEM for Society · www.stemforsociety.org</div>
-                    <div>© ${new Date().getFullYear()} STEM for Society. All rights reserved.</div>
+                    <div>Ascendera · www.stemforsociety.org</div>
+                    <div>© ${new Date().getFullYear()} Ascendera. All rights reserved.</div>
                 </div>
         `;
 
@@ -614,8 +614,8 @@ function generatePasswordResetOTPTemplate(otp: number, email: string): string {
         const footerHtml = `
                 <div class="footer">
                     <div>Need assistance? info@stemforsociety.org</div>
-                    <div>STEM for Society · www.stemforsociety.org</div>
-                    <div>© ${new Date().getFullYear()} STEM for Society. All rights reserved.</div>
+                    <div>Ascendera · www.stemforsociety.org</div>
+                    <div>© ${new Date().getFullYear()} Ascendera. All rights reserved.</div>
                 </div>
         `;
 
@@ -967,18 +967,18 @@ function generateCourseRegistrationEmail(details: any) {
     const footerHtml = `
         <div class="footer">
           <div>Questions? info@stemforsociety.org</div>
-          <div>STEM for Society · www.stemforsociety.org</div>
-          <div>© ${new Date().getFullYear()} STEM for Society. All rights reserved.</div>
+          <div>Ascendera · www.stemforsociety.org</div>
+          <div>© ${new Date().getFullYear()} Ascendera. All rights reserved.</div>
         </div>
     `;
 
     return {
         from: {
-            name: 'STEM for Society',
+            name: 'Ascendera',
             address: FROM_ADDRESS
         },
         to: userEmail,
-        subject: `Course Registration Confirmed - ${courseName} | STEM for Society`,
+        subject: `Course Registration Confirmed - ${courseName} | Ascendera`,
         html: renderEmailShell({
             title: "Course registration confirmed",
             subtitle: "Course enrollment",
@@ -1075,18 +1075,18 @@ function generateMentalWellbeingEmail(details: any) {
     const footerHtml = `
         <div class="footer">
           <div>Wellness support: info@stemforsociety.org</div>
-          <div>STEM for Society · www.stemforsociety.org</div>
-          <div>© ${new Date().getFullYear()} STEM for Society. Your mental health matters.</div>
+          <div>Ascendera · www.stemforsociety.org</div>
+          <div>© ${new Date().getFullYear()} Ascendera. Your mental health matters.</div>
         </div>
     `;
 
     return {
         from: {
-            name: 'STEM for Society - Wellness',
+            name: 'Ascendera - Wellness',
             address: FROM_ADDRESS
         },
         to: userEmail,
-        subject: `Mental Wellbeing Session Confirmed | STEM for Society`,
+        subject: `Mental Wellbeing Session Confirmed | Ascendera`,
         html: renderEmailShell({
             title: "Session booked successfully",
             subtitle: "Mental wellbeing",
@@ -1129,18 +1129,18 @@ function generateCareerCounselingEmail(details: any) {
     const footerHtml = `
         <div class="footer">
           <div>Career services: info@stemforsociety.org</div>
-          <div>STEM for Society · www.stemforsociety.org</div>
-          <div>© ${new Date().getFullYear()} STEM for Society. Empowering your career journey.</div>
+          <div>Ascendera · www.stemforsociety.org</div>
+          <div>© ${new Date().getFullYear()} Ascendera. Empowering your career journey.</div>
         </div>
     `;
 
     return {
         from: {
-            name: 'STEM for Society - Career Services',
+            name: 'Ascendera - Career Services',
             address: FROM_ADDRESS
         },
         to: userEmail,
-        subject: `Career Counseling Confirmed | STEM for Society`,
+        subject: `Career Counseling Confirmed | Ascendera`,
         html: renderEmailShell({
             title: "Career counseling confirmed",
             subtitle: "Career guidance",
@@ -1184,14 +1184,14 @@ function generateInstitutionBookingEmail(details: any) {
     const footerHtml = `
         <div class="footer">
           <div>Partnerships: info@stemforsociety.org</div>
-          <div>STEM for Society · www.stemforsociety.org/institutions</div>
-          <div>© ${new Date().getFullYear()} STEM for Society. Building educational partnerships.</div>
+          <div>Ascendera · www.stemforsociety.org/institutions</div>
+          <div>© ${new Date().getFullYear()} Ascendera. Building educational partnerships.</div>
         </div>
     `;
 
     return {
         from: {
-            name: 'STEM for Society - Partnerships',
+            name: 'Ascendera - Partnerships',
             address: FROM_ADDRESS
         },
         to: userEmail,
@@ -1226,11 +1226,11 @@ function generateGeneralPaymentEmail(details: any) {
 
     return {
         from: {
-            name: 'STEM for Society',
+            name: 'Ascendera',
             address: FROM_ADDRESS
         },
         to: userEmail,
-        subject: `Payment Successful | STEM for Society`,
+        subject: `Payment Successful | Ascendera`,
         html: renderEmailShell({
             title: "Payment successful",
             subtitle: "Payment confirmation",
@@ -1258,7 +1258,7 @@ function generateCourseReminderEmail({ userEmail, userName, courseName, startISO
     const startPretty = startISO ? new Date(startISO).toLocaleString() : 'Scheduled time';
     return {
         from: {
-            name: 'STEM for Society',
+            name: 'Ascendera',
             address: FROM_ADDRESS
         },
         to: userEmail,

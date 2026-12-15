@@ -81,7 +81,7 @@ function shell(title: string, bodyHtml: string): string {
 <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:8px;padding:24px">
 <h2 style="margin:0 0 16px;font-size:20px">${escapeHtml(title)}</h2>
 ${bodyHtml}
-<p style="margin:24px 0 0;font-size:12px;color:#6b7280">STEM for Society</p>
+<p style="margin:24px 0 0;font-size:12px;color:#6b7280">Ascendera</p>
 </div></body></html>`;
 }
 
@@ -123,13 +123,13 @@ export function buildAcknowledgement(inquiry: InquiryRow) {
   const what =
     inquiry.kind === "institution"
       ? `your inquiry about the ${planLabel(inquiry.plan)} plan`
-      : "your interest in partnering with STEM for Society";
-  const subject = "We have received your inquiry - STEM for Society";
+      : "your interest in partnering with Ascendera";
+  const subject = "We have received your inquiry - Ascendera";
   const lines = [
     greeting,
     `Thank you for ${what}. Our team will review it and get back to you shortly.`,
     "If you need to add anything, simply reply to this email.",
-    "Warm regards,\nSTEM for Society",
+    "Warm regards,\nAscendera",
   ];
   const html = shell(
     "Thank you for reaching out",

@@ -178,9 +178,7 @@ export async function generateCertificate(data: PDFGenerationType) {
         { text: "through ", font: font },
         { text: "the ", font: font },
         { text: "collaborative ", font: font },
-        { text: "'STEM ", font: font },
-        { text: "for ", font: font },
-        { text: "Society' ", font: font },
+        { text: "'Ascendera' ", font: font },
         { text: "program ", font: font },
         { text: "delivered ", font: font },
         { text: "by ", font: font },
@@ -208,7 +206,7 @@ export async function generateCertificate(data: PDFGenerationType) {
       ...keyObjects[0],
       ...wordObjects[1], // online course (duration:
       ...keyObjects[1],
-      ...wordObjects[2], // through the collaborative 'STEM for Society' program, delivered by
+      ...wordObjects[2], // through the collaborative 'Ascendera' program, delivered by
       ...keyObjects[2],
     ]);
 
