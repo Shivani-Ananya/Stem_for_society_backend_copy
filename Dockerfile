@@ -22,6 +22,7 @@ RUN pnpm install --frozen-lockfile --prod
 COPY --from=builder /app/dist ./dist
 
 # Run the application with an unprivileged user
+# Run application as non-root user
 USER node
 
 EXPOSE 8000
